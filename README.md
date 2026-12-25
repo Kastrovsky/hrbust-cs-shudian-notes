@@ -174,7 +174,7 @@ python agent/skills/skill-router/scripts/quick_validate.py   # 技能包完整�
 
 ## 七、支持作者
 
-如果这份资料对你有帮助，可以扫码打赏支持维护：
+如果这份资料对你有帮助，请作者喝杯咖啡吧：
 
 <img src="assets/dashang_qr.png" width="240" alt="微信扫码打赏">
 
