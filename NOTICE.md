@@ -8,8 +8,8 @@ this file explains which content falls under which license.
 
 | 内容 | 许可 | 文件 |
 |---|---|---|
-| 文字整理内容：第 1–7 章讲义、例题与考法解析、真题精解的文字部分、复习纲要、集成器件速查、目录与使用说明 | **CC BY-NC-SA 4.0** | [`LICENSE`](LICENSE) |
-| 程序代码：`scripts/`、`agent/` 下的全部脚本 | **MIT** | [`licenses/MIT.txt`](licenses/MIT.txt) |
+| 文字整理内容：第 1–7 章讲义、例题与考法解析、真题精解的文字部分、复习纲要、集成器件速查、目录与使用说明 | **CC BY-NC-SA 4.0** | LICENSE |
+| 程序代码：`scripts/`、`agent/` 下的全部脚本 | **MIT** | licenses/MIT.txt |
 | 第三方材料：历年试卷**原题**、课程课件及其截图 | 版权归**哈尔滨理工大学及命题教师**，**不在本仓库许可范围内** | — |
 
 ## 一、文字整理内容（CC BY-NC-SA 4.0）

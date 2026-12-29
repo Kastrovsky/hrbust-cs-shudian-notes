@@ -94,3 +94,12 @@ workbuddy
 node_modules/
 package.json
 package-lock.json
+
+# ---- 结构 v2（2026-12-29）：图片按来源归到 assets/ 下，此处放行新路径 ----
+!assets/**/*.png
+!assets/**/*.jpg
+!assets/**/*.jpeg
+!assets/**/*.JPG
+!assets/**/*.PNG
+!01_讲义/**/images/*.png
+!01_讲义/**/*.jpg
