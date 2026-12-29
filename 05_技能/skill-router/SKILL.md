@@ -81,8 +81,8 @@ agent_created: true
 | 读 PDF、问 PDF 内容 | `dsh-pdf` |
 | 网站 / 小程序 / 发布上线 / 云后端 / 登录存储 | `mini-program-development` / `cloud-service` / `发布为应用`（发布与下线） |
 | 操作网页、填表单、截图测试 | `agent-browser` / `playwright-cli` |
-| 操作**用户已登录**的 Chromium（保留登录态抓页面） | `browser-skill` | 第三方 bsk CLI；内置 `playwright-cli` 能做时不必用它 |
-| ima 笔记 / 知识库的读写检索 | `ima-skills` | 第三方技能，只做 ima 库内增删查改 |
+| 操作**用户已登录**的 Chromium（保留登录态抓页面） | `browser-skill`（第三方 bsk CLI；内置 `playwright-cli` 能做时不必用它） |
+| ima 笔记 / 知识库的读写检索 | `ima-skills`（第三方技能，只做 ima 库内增删查改） |
 | 生成图片 / 视频 / 3D 模型 | `buddy-multimodal-generation`；图片用 `ImageGen`、视频用 `VideoGen` **工具**（非 Skill） |
 | 金融 / 投资 / 股票 / 财报 / 估值等金融场景 | `dsh-finance-skill`（金融总入口，优先于其他技能） |
 | 地图 / 可视化 / 路线 / 位置服务 | `geo-map-compliance-guard`（合规强制，先加载） |

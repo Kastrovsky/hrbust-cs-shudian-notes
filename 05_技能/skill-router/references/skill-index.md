@@ -21,7 +21,7 @@
 | 用户级 | `ima-skills` | （无描述） | 本地目录 |
 | 用户级 | `knowledge-extraction` | This skill should be used when a user wants to extract reusable methodology from their tacit experience, successful cas… | 本地目录 |
 | 用户级 | `lab-report-helper` | 中小学理化生实验报告一站式生成与讲解助手。覆盖物理、化学、生物三科主流教材版本的核心实验，提供完整实验报告生成、原理讲解、步骤指导、数据处理、误差分析与拓展探究的全流程支持，帮助学生高效完成实验作业、深入理解实验本质。 | 本地目录 |
-| 用户级 | `math-formula-audit` | 数学类课程资料的公式完整性审计与补全。当用户提出"公式不全/补全公式/检查公式是否缺失/审计笔记完整性/公式全不全"时使用。按章节清单逐条比对 Markdown 章节文件与公式大全，输出缺失项与补全建议，并校验 $$ 配对、代码围栏是否成… | D 盘实体（联接） |
+| 用户级 | `math-formula-audit` | 数学类课程资料的公式完整性审计与补全。当用户提出"公式不全/补全公式/检查公式是否缺失/审计笔记完整性/公式全不全"时使用。按章节清单逐条比对 Markdown 章节文件与公式大全，输出缺失项与补全建议，并校验 `$$` 配对、代码围栏是否成… | D 盘实体（联接） |
 | 用户级 | `multi-search-engine` | - 通过公开搜索URL在16个搜索引擎(7个国内直连+9个国际)中做跨引擎检索、结果去重与多源交叉验证,无需API Key,内置零依赖Python脚本。Use when 用户要求“搜一下/查资料/多找几个来源/核实消息/找公众号文章/排查… | 本地目录 |
 | 用户级 | `paper-reference-formatter` | Format academic reference entries from user-provided journal article, thesis/dissertation, conference paper, book, repo… | 本地目录 |
 | 用户级 | `paper-search` | [Python技能] 论文秒搜 - 学术论文本地检索与导出，内置经典论文索引，纯Python实现 | 本地目录 |
