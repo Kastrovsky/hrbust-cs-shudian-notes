@@ -8,7 +8,7 @@
 规则：
   · 只查**相对路径**（http/https/mailto 跳过）；
   · 忽略行内代码与围栏代码块里的示例链接（`` `[文字](路径)` `` 是文档示例，不是真链接）；
-  · 忽略 .git / 提取 / .workbuddy / .review / node_modules；
+  · 忽略 .git / 提取 / .dsh / .review / node_modules；
   · 任何一条不存在即退出码 1。
 
 用法：python scripts/check_links.py
@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {".git", "提取", ".workbuddy", ".review", "node_modules", "node_modules_cache"}
+SKIP_DIRS = {".git", "提取", ".dsh", ".review", "node_modules", "node_modules_cache"}
 
 FENCE = re.compile(r"```.*?```", re.S)
 INLINE_CODE = re.compile(r"`[^`\n]*`")

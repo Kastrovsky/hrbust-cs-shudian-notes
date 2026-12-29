@@ -299,7 +299,7 @@ SELFTEST_CASES = [
     ("帮我找几篇RAG医疗的论文", "global-biblio-base"),
     ("参考文献整理成 GB/T 7714 格式", "paper-reference-formatter"),
     ("给这个仓库提个PR", "github"),
-    ("做一份PPT讲讲第三章", "workbuddy-pptx"),
+    ("做一份PPT讲讲第三章", "dsh-pptx"),
     ("整门课的教材按章节整理成知识点体系", "course-study-kit"),
     ("以后都按这个标准来，把流程固化下来", "skill-router"),
     ("这段经验要不要沉淀成技能", "skill-router"),

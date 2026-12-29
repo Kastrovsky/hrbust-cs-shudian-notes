@@ -14,7 +14,7 @@
 2. 无匹配就静默：闲聊、追问、"好的"、纯问答不注入噪音，否则用户会学会无视提示。
 3. 快：直接 import 同目录的 match_skill，不起子进程、不联网、原话截断到 300 字。
 
-配套配置在 ~/.workbuddy/settings.json 的 hooks.UserPromptSubmit。
+配套配置在 ~/.dsh/settings.json 的 hooks.UserPromptSubmit。
 """
 
 import json

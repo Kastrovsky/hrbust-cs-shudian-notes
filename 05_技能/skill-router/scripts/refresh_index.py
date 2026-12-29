@@ -20,7 +20,7 @@ SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX_PATH = os.path.join(SKILL_DIR, "references", "skill-index.md")
 SKILL_MD = os.path.join(SKILL_DIR, "SKILL.md")
 
-USER_SKILLS = os.path.expanduser("~/.workbuddy/skills")
+USER_SKILLS = os.path.expanduser("~/.dsh/skills")
 
 
 def parse_frontmatter(path):
@@ -150,7 +150,7 @@ def render(rows, known):
 
 def main():
     roots = [USER_SKILLS]
-    project = os.path.join(os.getcwd(), ".workbuddy", "skills")
+    project = os.path.join(os.getcwd(), ".dsh", "skills")
     if os.path.isdir(project):
         roots.append(project)
     check_only = "--check" in sys.argv

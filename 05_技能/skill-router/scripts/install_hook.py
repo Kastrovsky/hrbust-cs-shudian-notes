@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""幂等安装 UserPromptSubmit 技能匹配钩子到 ~/.workbuddy/settings.json。
+"""幂等安装 UserPromptSubmit 技能匹配钩子到 ~/.dsh/settings.json。
 
 用法：
     python install_hook.py            # 安装/确认已安装
@@ -9,7 +9,7 @@
 为什么要单独一个脚本：
     settings.json 是产品级配置，含加密字段，手改容易写坏。这个脚本先备份、
     再 json 解析后合并（不覆盖已有 hooks）、校验通过才写回；重复运行不会装两遍。
-    换机器或 WorkBuddy 升级重置了配置时，重跑一次即可。
+    换机器或 DSH 升级重置了配置时，重跑一次即可。
 """
 
 import json
@@ -18,7 +18,7 @@ import shutil
 import sys
 from datetime import date
 
-SETTINGS = os.path.join(os.path.expanduser("~"), ".workbuddy", "settings.json")
+SETTINGS = os.path.join(os.path.expanduser("~"), ".dsh", "settings.json")
 
 # 路径全部从本文件位置反推：换机器、换目录、换解释器都不用改代码
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # …/skill-router
@@ -95,7 +95,7 @@ def main():
 
     print("OK 已安装 UserPromptSubmit 钩子：", HOOK_CMD)
     print("   备份：", backup)
-    print("   需完全退出并重启 WorkBuddy 才会生效。")
+    print("   需完全退出并重启 DSH 才会生效。")
     return 0
 
 

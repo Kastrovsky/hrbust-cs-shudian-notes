@@ -51,7 +51,7 @@
 ├── 讲义审校规范_通病清单.md         台账（A/B/C/D 四类通病）
 ```
 
-`.gitignore` 已排除：`源卷/` 原卷、`提取/` 与 `.review/` 中间产物、`.workbuddy/` 工作目录、`node_modules/`、`*.pptx`、`*.pdf`、`*.zip` 等。clone 后仓库只含整理后的 Markdown 与配图。
+`.gitignore` 已排除：`源卷/` 原卷、`提取/` 与 `.review/` 中间产物、`.dsh/` 工作目录、`node_modules/`、`*.pptx`、`*.pdf`、`*.zip` 等。clone 后仓库只含整理后的 Markdown 与配图。
 
 ---
 

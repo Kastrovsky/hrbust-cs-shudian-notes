@@ -25,7 +25,7 @@ agent_created: true
    ```
 
    它按「触发词」小节打分，返回前 3 个候选、得分和命中的词。输出"无匹配技能"就是真的没有，走通用能力。
-   **自动挡（2026-11-12 装）**：`~/.workbuddy/settings.json` 的 `hooks.UserPromptSubmit` 挂了 `scripts/on_prompt.py`，每条用户消息提交时自动跑一次匹配，命中就以 `<skill-match>` 标签注入「建议加载 X」。看到这个标签＝第 1 步已经做完，直接进第 3 步加载，别重复跑脚本；标签不存在（闲聊／无匹配／钩子未生效）才手动跑上面的命令。钩子只提示、不替你判定；无匹配与异常都静默放行，**改完 settings.json 要完全退出并重启 WorkBuddy 才生效**。安装器 `scripts/install_hook.py` 幂等，换机器或配置被重置时重跑一次即可。
+   **自动挡（2026-11-12 装）**：`~/.dsh/settings.json` 的 `hooks.UserPromptSubmit` 挂了 `scripts/on_prompt.py`，每条用户消息提交时自动跑一次匹配，命中就以 `<skill-match>` 标签注入「建议加载 X」。看到这个标签＝第 1 步已经做完，直接进第 3 步加载，别重复跑脚本；标签不存在（闲聊／无匹配／钩子未生效）才手动跑上面的命令。钩子只提示、不替你判定；无匹配与异常都静默放行，**改完 settings.json 要完全退出并重启 DSH 才生效**。安装器 `scripts/install_hook.py` 幂等，换机器或配置被重置时重跑一次即可。
 2. **判定**：命中 → 加载；未命中 → 走通用能力，直接做。
 3. **加载**：用 Skill 工具加载命中的技能，然后**严格按其工作流执行**（含它的校验脚本、命名规范、提交方式）。
 4. **报备**：一句话说明"按 X 技能执行"，让用户知道你用了哪套流程；未命中时也可说明"无匹配技能，按通用流程处理"。
@@ -63,7 +63,7 @@ agent_created: true
 | 多引擎搜索 / 多来源核实 / 找公众号文章 / 排查报错 | `multi-search-engine` | 16 个引擎去重 + 可信度标注 |
 | 公众号 10w+ 热文 / 爆款文章订阅 | `wechat-10w-hot` | 仅公众号来源 |
 | GitHub issue / PR / CI / gh 命令 / 仓库操作 | `github` | 用 `gh` CLI，不手搓 API |
-| 每日签到 / 派猫猫旅行 / Buddy 加油站积分 | `totorosir-workbuddy-checkin` | 三通道自动择一 |
+| 每日签到 / 派猫猫旅行 / Buddy 加油站积分 | `totorosir-dsh-checkin` | 三通道自动择一 |
 | 临时产物删干净 / 别留垃圾 / 中间文件收尾清理 / 这些能用完删了吗 | `tmp-hygiene` | 默认 dry-run 先出清单；备份区、`_` 开头顶层目录、系统临时目录里的 UUID 文件一律不碰 |
 | 文件怎么自己变了 / 刚写的段没了 / 另有窗口在改 / 提交推送前先核对 / 三端不一致 / 某个远端推不通 | `concurrent-write-guard` | 先 `probe_stable.py` 探收敛再动笔；冲突按合并不按覆盖；推送前核三端哈希（管道退出码不可信）；被 `.ssh` 权限拦只报告不重试；502 时按远端分别绕行、逐远端核短哈希 |
 | 把程序输出贴进文档 / 答案要能自证 / 文档和代码对不上 / 图片链接断了 | `deliverable-reconcile` | 三道机器闸门：配套程序只增不删且 0 警告 → `reconcile.py outputs` 逐行比对真实 stdout → `reconcile.py links` 查断链；源材料笔误要写勘误块而非照抄 |
@@ -73,18 +73,18 @@ agent_created: true
 
 | 产物 / 动作 | 加载顺序 |
 |---|---|
-| Word 文档（.docx）生成或美化 | 先 `workbuddy-office-routing`，再 `workbuddy-docx` |
-| 新建 Excel / 从零做表 | `workbuddy-sheet-generation` |
-| 分析、清洗、透视既有表格 | `workbuddy-sheetagent` |
-| 就地编辑本地 Office/WPS 文件 | `workbuddy-local-office-edit` |
-| PPT 生成、读 PPT、改某一页 | `workbuddy-pptx` |
-| 读 PDF、问 PDF 内容 | `workbuddy-pdf` |
+| Word 文档（.docx）生成或美化 | 先 `dsh-office-routing`，再 `dsh-docx` |
+| 新建 Excel / 从零做表 | `dsh-sheet-generation` |
+| 分析、清洗、透视既有表格 | `dsh-sheetagent` |
+| 就地编辑本地 Office/WPS 文件 | `dsh-local-office-edit` |
+| PPT 生成、读 PPT、改某一页 | `dsh-pptx` |
+| 读 PDF、问 PDF 内容 | `dsh-pdf` |
 | 网站 / 小程序 / 发布上线 / 云后端 / 登录存储 | `mini-program-development` / `cloud-service` / `发布为应用`（发布与下线） |
 | 操作网页、填表单、截图测试 | `agent-browser` / `playwright-cli` |
 | 操作**用户已登录**的 Chromium（保留登录态抓页面） | `browser-skill` | 第三方 bsk CLI；内置 `playwright-cli` 能做时不必用它 |
 | ima 笔记 / 知识库的读写检索 | `ima-skills` | 第三方技能，只做 ima 库内增删查改 |
 | 生成图片 / 视频 / 3D 模型 | `buddy-multimodal-generation`；图片用 `ImageGen`、视频用 `VideoGen` **工具**（非 Skill） |
-| 金融 / 投资 / 股票 / 财报 / 估值等金融场景 | `workbuddy-finance-skill`（金融总入口，优先于其他技能） |
+| 金融 / 投资 / 股票 / 财报 / 估值等金融场景 | `dsh-finance-skill`（金融总入口，优先于其他技能） |
 | 地图 / 可视化 / 路线 / 位置服务 | `geo-map-compliance-guard`（合规强制，先加载） |
 | 新建或改造技能本身 | `skill-creator`（专家包用 `expert-manager`） |
 | 找并安装新技能 | `find-skills` / `marketplace-skill-installer` |
@@ -116,18 +116,18 @@ agent_created: true
 | `multi-search-engine` | 多找几个来源, 交叉验证, 多引擎, 搜一下, 查资料, 核实消息, 排查报错 |
 | `wechat-10w-hot` | 公众号, 10w+, 爆文, 热门文章 |
 | `github` | GitHub, PR, issue, CI, 代码托管, 提个PR, 拉取请求 |
-| `totorosir-workbuddy-checkin` | 签到, 打卡, 积分, 猫猫旅行, 加油站 |
+| `totorosir-dsh-checkin` | 签到, 打卡, 积分, 猫猫旅行, 加油站 |
 | `tmp-hygiene` | 临时产物, 临时文件, 中间产物, 中间文件, 清理临时, 删临时, 收尾清理, 别留垃圾, 删干净 |
 | `concurrent-write-guard` | 并发写入, 另一个会话, 另一个窗口, 文件自己变了, 段没了, 稳定性探针, 并发会话, 三端一致, 推送前复核, 提交前先看, 推送失败, 隧道失败, 代理502 |
 | `deliverable-reconcile` | 输出对账, 链接自检, 断链, 程序输出, 只增不删, 零警告, 配套程序, 验算程序, 答案自证, 文档自检, 输出比对 |
 | `prepush-secret-gate` | 凭据, 账号密码, 泄漏, 令牌, 密钥, 私钥, pre-push, secret, 提交前闸门, 推送前检查, 打码脱敏, 登录态残留 |
 | `skill-router` | 沉淀成技能, 固化流程, 流程固化, 以后都这样, 按这个标准, 要不要建技能, 做成技能, 更新匹配机制, 用哪个技能, skill |
-| `workbuddy-pptx` | PPT, pptx, 幻灯片, 演示文稿 |
-| `workbuddy-docx` | Word, docx, 排版美化, 公文, 合同 |
-| `workbuddy-sheet-generation` | 新建表格, 生成Excel, 做一份表, 从零做表 |
-| `workbuddy-sheetagent` | 分析表格, 透视, 清洗数据, 处理表格, 这个xlsx |
-| `workbuddy-local-office-edit` | 就地编辑, 打开本地, 改这个docx, 改这个xlsx |
-| `workbuddy-pdf` | PDF, 读pdf, pdf内容 |
+| `dsh-pptx` | PPT, pptx, 幻灯片, 演示文稿 |
+| `dsh-docx` | Word, docx, 排版美化, 公文, 合同 |
+| `dsh-sheet-generation` | 新建表格, 生成Excel, 做一份表, 从零做表 |
+| `dsh-sheetagent` | 分析表格, 透视, 清洗数据, 处理表格, 这个xlsx |
+| `dsh-local-office-edit` | 就地编辑, 打开本地, 改这个docx, 改这个xlsx |
+| `dsh-pdf` | PDF, 读pdf, pdf内容 |
 | `发布为应用` | 发布上线, 部署, 分享链接, 上线 |
 | `mini-program-development` | 小程序, 微信小程序 |
 | `cloud-service` | 后端, 数据库, 登录注册, 云服务 |
@@ -157,14 +157,14 @@ agent_created: true
 | 场景 | 串联顺序 |
 |---|---|
 | 课程仓库大改 | `course-study-kit`（定章节骨架）→ `handwritten-study-notes`（写内容）→ `math-formula-audit`（查公式）|
-| 写论文 | `global-biblio-base`（找文献）→ `paper-reference-formatter`（规范条目）→ `workbuddy-docx`（成稿排版）|
+| 写论文 | `global-biblio-base`（找文献）→ `paper-reference-formatter`（规范条目）→ `dsh-docx`（成稿排版）|
 | 雅思（四选一） | 课堂材料 → `ielts-class-notes`；每日对练/审题/改题型 → `ielts-speaking-drill`；词表出练习题 → `ielts-wordbank-drill`；建词条素材库 / 写 7 分范文 → `ielts-material-bank`。四者互斥，按**产物形态**判定，不看关键词；词表技能出题时也须遵守 `ielts-speaking-drill/references/question-types.md` |
 | 任何文档类交付 | 最后一步都是 `present_files` 展示成品，不是只回文字 |
 
 ## 优先级与冲突
 
 1. **用户显式指定**（`@skill:xxx` 或"用 xxx 技能"）> 本路由表自动匹配。
-2. **项目级技能**（`{项目}/.workbuddy/skills/`）> 用户级技能，同名时以项目级为准。
+2. **项目级技能**（`{项目}/.dsh/skills/`）> 用户级技能，同名时以项目级为准。
 3. **专用技能 > 通用能力**：宁可加载一个 90% 贴合的技能，也不要用通用流程重造它的工作流。
 4. **用户当次的新指令 > 技能里的旧约定**：技能是默认流程，用户明确要求变通时按用户说的做，并在回复里说明偏差。
 5. **专用技能强命中 > 元技能兜底**：非 `skill-router` 技能得分达到 `STRONG_HIT`（30）时，说明用户明确指向某工作流，长句里的 "skill / 匹配" 只是附带词，兜底不再把 `skill-router` 顶到 top-1。
@@ -269,7 +269,7 @@ python scripts/overlap_check.py all --gate          # 巡检用：有告警返�
 
 **不做噪音**：一次会话里连续多个小任务，合并成一条沉淀说明。
 
-T3 的定时部分有两条腿：会话内看 `scripts/selftick.py --status`（距上次巡检 >7 天就 `--audit`），跨会话靠每周自动化「技能提取与创建巡检」兜底（见 `references/distill-trigger.md`「定时」那节）。两者都只补漏，不替代 T1。钩子那半边若迟迟没出现 `<skill-match>` 块，查 `references/` 下的 hook-trace.log（首次触发后才生成）判断是没触发还是真无匹配，必要时跑 `install_hook.py` 重装并重启 WorkBuddy。
+T3 的定时部分有两条腿：会话内看 `scripts/selftick.py --status`（距上次巡检 >7 天就 `--audit`），跨会话靠每周自动化「技能提取与创建巡检」兜底（见 `references/distill-trigger.md`「定时」那节）。两者都只补漏，不替代 T1。钩子那半边若迟迟没出现 `<skill-match>` 块，查 `references/` 下的 hook-trace.log（首次触发后才生成）判断是没触发还是真无匹配，必要时跑 `install_hook.py` 重装并重启 DSH。
 
 ### 例外时才用的话术（一句话）
 
@@ -309,7 +309,7 @@ python "<技能目录>/scripts/quick_validate.py"
 python "<技能目录>/scripts/refresh_index.py"
 ```
 
-脚本会重扫 `~/.workbuddy/skills` 与当前项目的 `.workbuddy/skills`，重写 `references/skill-index.md`，并列出**未在路由表中登记**的新技能——看到这种提示就把它补进上面的表。
+脚本会重扫 `~/.dsh/skills` 与当前项目的 `.dsh/skills`，重写 `references/skill-index.md`，并列出**未在路由表中登记**的新技能——看到这种提示就把它补进上面的表。
 
 改完路由表或「触发词」后，跑回归测试，确认没有把已有判定改坏：
 
